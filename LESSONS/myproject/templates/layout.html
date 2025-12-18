@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+{% load static %}
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title> 
+        {% block title %}
+           Django App 
+        {% endblock %}
+    </title>
+    <script src="{% static 'js/main.js' %}" defer></script>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+    <nav>
+        <a href="/">
+            <span role = 'img' aria-label = 'Home' title = 'Home'>🏠</span>
+        </a> |
+        <a href="/about">
+            <span role = 'img' aria-label = 'About' title = 'About'>😊</span>
+        </a> |
+        <a href="{% url 'posts:list' %}">
+            <span role = 'img' aria-label = 'Posts' title = 'Posts'>📬</span>
+        </a> |
+        
+        {% if user.is_authenticated%}
+            <a href="{% url 'posts:new-post' %}">
+                <span role = 'img' aria-label = 'new post' title = 'new post'>🆕</span>
+            </a> |
+            <form class="logout" action="{% url 'users:logout' %}" method="POST">
+                {% csrf_token %}
+                <button class="logout-button" type="submit">
+                    <span role = 'img' aria-label = 'logout' title = 'logout'>👋</span>
+                </button>
+            </form>
+        {% else %}
+        <a href="{% url 'users:register' %}">
+            <span role = 'img' aria-l abel = 'register' title = 'register'>➕</span>
+        </a> |
+        <a href="{% url 'users:login' %}">
+            <span role = 'img' aria-label = 'login' title = 'login'>👤</span>
+        </a> |
+        {% endif %}
+    </nav>
+    <main>
+        {% block content%}
+        {% endblock %}
+    </main>
+</body>
+</html>
